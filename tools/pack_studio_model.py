@@ -24,7 +24,8 @@ import argparse, csv, os, re, sys, zipfile
 ap = argparse.ArgumentParser()
 ap.add_argument('io'); ap.add_argument('out')
 ap.add_argument('--prims', required=True, help='LDraw p/ folder holding the primitives the export lacks')
-ap.add_argument('--packs', nargs='*', default=['assets/models/quantego-two-1024.mpd.txt'],
+ap.add_argument('--packs', nargs='*', default=['assets/models/quantego-two-1024.mpd.txt', 'assets/models/quantego-two.mpd.txt',
+                                          'assets/models/quantego-one.mpd.txt'],
                 help='existing site packs to borrow parts/primitives from')
 ap.add_argument('--header', default='assets/models/quantego-two.mpd.txt', help='pack whose LDConfig header is reused')
 ap.add_argument('--colors', default='/Applications/Studio 2.0/data/StudioColorDefinition.txt')
@@ -85,14 +86,17 @@ for pack in a.packs:
         origin.setdefault(bare, name.split('/')[0])
 
 def load(name):
+    # Studio's copies of standard parts are high-res (a stud has 144 triangles instead
+    # of 48), which makes big models crash mobile Safari: prefer the LDraw library
+    # versions already in the site's packs.
+    if name.endswith('.dat') and name in borrowed:  # parts only: submodel names like "wing" repeat across models
+        return borrowed[name]
     if name in model:
         return model[name]
     path = os.path.join(os.path.expanduser(a.prims), name)
     if os.path.exists(path):
         origin[name] = 'p'
         return [l.replace('\\', '/') for l in open(path, encoding='utf-8', errors='replace').read().splitlines()]
-    if name in borrowed:
-        return borrowed[name]
     sys.exit('missing ' + name)
 
 # Walk references from the main model; keeps only files something uses.
