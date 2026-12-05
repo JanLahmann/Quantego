@@ -15,7 +15,7 @@ defaults:
       path: ""
       type: pages
     values:
-      description: LEGO models of IBM Quantum System One and System Two, from 49 to 1024 bricks, with free build instructions, parts lists, Studio files and 3D viewers.
+      description: LEGO models of IBM Quantum System One and System Two, from 49 to 1080 bricks, with free build instructions, parts lists, Studio files and 3D viewers.
       image:
         path: /assets/og-image.png
         width: 1200

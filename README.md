@@ -4,7 +4,7 @@ The first version of Quantego was created by Mathilda Lahmann, as mentioned on L
   <img src="First-Quantego.webp" alt="The first Quantego, a LEGO model of IBM Quantum System One, next to a bag of white LEGO bricks" width="300" height="225" fetchpriority="high"/>
 </p>
 
-Currently, we feature three different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), and a much more sophisticated, high-end model of IBM Quantum System Two (1024 bricks).
+Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1024 bricks), and two more System Two models with 1080 and 134 bricks.
 
 For each of the models, build instructions and a parts list are provided.
 The instructions, digital pictures, and animations were created with [BrickLink Studio](https://www.bricklink.com/v3/studio/main.page) LEGO digital design software. Part numbers (3001, 4201, etc.) are as on [BrickLink](https://www.bricklink.com/).
@@ -108,6 +108,31 @@ The digital design file is the <a href="Quantego-Two-1024/Quantego-Two-1024_v3_s
 
 ### Disclaimer
 This 1024-brick model has been designed by LEGO amateurs (not professionals): due to its rather complex design, it could be subject to issues. Any feedback for improvement is welcome!
+
+
+## Two more models of IBM Quantum System Two
+
+Luca Crippa has added two more versions of System Two: a large one with 1080 bricks and a Mini with 134 bricks.
+
+### System Two, 1080 bricks
+
+<p align="center">
+  <img src="Quantego-Two-1080/Render/Quantego-Two-1080_1.webp" alt="Rendering of the 1080-brick Quantego System Two" width="450" height="338" loading="lazy"/>
+</p>
+
+<div class="viewer" data-model="/assets/models/quantego-two-1080.mpd.txt" data-smooth-normals="false"></div>
+
+Download the <a href="Quantego-Two-1080/Quantego-Two-1080_instructions.pdf" data-umami-event="Quantego: file download" data-umami-event-kind="pdf" data-umami-event-file="Quantego-Two-1080_instructions.pdf">1080-brick System Two build instructions (PDF, 45 MB)</a> or the <a href="Quantego-Two-1080/Quantego-Two-1080_project.io" data-umami-event="Quantego: file download" data-umami-event-kind="studio" data-umami-event-file="Quantego-Two-1080_project.io">BrickLink Studio file (.io)</a>. You'll find more renders in the [Render](https://github.com/JanLahmann/Quantego/tree/main/Quantego-Two-1080/Render) folder.
+
+### System Two Mini, 134 bricks
+
+<p align="center">
+  <img src="Quantego-Two-Mini/Render/Quantego-Two-Mini_1.webp" alt="Rendering of the 134-brick Quantego System Two Mini" width="450" height="338" loading="lazy"/>
+</p>
+
+<div class="viewer" data-model="/assets/models/quantego-two-mini.mpd.txt"></div>
+
+Download the <a href="Quantego-Two-Mini/Quantego-Two-Mini_instructions.pdf" data-umami-event="Quantego: file download" data-umami-event-kind="pdf" data-umami-event-file="Quantego-Two-Mini_instructions.pdf">System Two Mini build instructions (PDF)</a> or the <a href="Quantego-Two-Mini/Quantego-Two-Mini_project.io" data-umami-event="Quantego: file download" data-umami-event-kind="studio" data-umami-event-file="Quantego-Two-Mini_project.io">BrickLink Studio file (.io)</a>. You'll find more renders in the [Render](https://github.com/JanLahmann/Quantego/tree/main/Quantego-Two-Mini/Render) folder.
 
 
 ## Superposition
