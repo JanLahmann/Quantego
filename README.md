@@ -11,9 +11,9 @@ The instructions, digital pictures, and animations were created with [BrickLink 
 
 ## Compare the models
 
-The first three models shown side by side at the same physical scale. Drag to rotate, scroll or pinch to zoom.
+All five models shown side by side at the same physical scale. Drag to rotate, scroll or pinch to zoom.
 
-<div class="viewer-compare" data-models="/assets/models/quantego-one.mpd.txt,/assets/models/quantego-two.mpd.txt,/assets/models/quantego-two-1024.mpd.txt"></div>
+<div class="viewer-compare" data-models="/assets/models/quantego-one.mpd.txt,/assets/models/quantego-two.mpd.txt,/assets/models/quantego-two-mini.mpd.txt,/assets/models/quantego-two-1024.mpd.txt,/assets/models/quantego-two-1080.mpd.txt"></div>
 
 
 ## IBM Quantum System One
