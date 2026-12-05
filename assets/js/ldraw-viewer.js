@@ -2025,13 +2025,23 @@ function createCompareViewer( container, urls ) {
   let running = false;
   let bricks = null; // flat build sequence: model 0's bricks, then model 1's, …
   let buildAnim = null;
-  let buildDrop = 100; // how high bricks fall from, set once laid out
   let scrubber = null;
   let playBtn = null;
   let restartAt = null; // timestamp to auto-replay at (endless loop), or null
   let hasAutoPlayed = false;
 
+  let boxes = []; // boxes[k]: bounding box of models 0..k at rest
+  let views = []; // views[k]: framing of boxes[k] (fitView), redone on resize
+  let viewIndex = 0; // the camera eases toward views[viewIndex]
+  let userMoved = false; // the visitor dragged or zoomed: stop following until the next build
+  let pointerDown = false;
+  let lastFrame = 0;
+
   const LOOP_DELAY = 3000; // ms to hold the finished row before looping
+  const FIT_MARGIN = 1.1; // room around the framed models
+  const VIEW_DIR = new THREE.Vector3( 0.25, 0.4, 1 ).normalize();
+  const FOLLOW = 0.04; // share of the way the camera moves per 1/60 s
+  const DROP = 3.5; // bricks fall from this many frame heights up (offscreen)
   const MODEL_GAP = 600; // ms pause after a model finishes before the next starts
 
   container.classList.add( 'is-loading' );
@@ -2045,7 +2055,6 @@ function createCompareViewer( container, urls ) {
   function layout() {
     container.classList.remove( 'is-loading' );
     const box = new THREE.Box3();
-    const v = new THREE.Vector3();
     let cursor = 0, gap = 0;
 
     loaded.forEach( g => {
@@ -2068,21 +2077,51 @@ function createCompareViewer( container, urls ) {
     holder.position.x = - total / 2;
 
     holder.updateMatrixWorld( true );
-    const all = new THREE.Box3().setFromObject( holder );
-    const c = all.getCenter( new THREE.Vector3() );
-    const s = all.getSize( v );
+    // boxes[k] holds models 0..k, so the build can zoom out model by model.
+    const upTo = new THREE.Box3();
+    boxes = loaded.map( g => upTo.union( new THREE.Box3().setFromObject( g ) ).clone() );
+    const s = upTo.getSize( new THREE.Vector3() );
     const maxDim = Math.max( s.x, s.y, s.z );
-    const dist = ( s.x / 2 ) / Math.tan( ( camera.fov / 2 ) * Math.PI / 180 ) * 1.15;
-    camera.position.set( c.x + dist * 0.25, c.y + s.y * 0.4, c.z + dist );
     camera.near = maxDim / 200;
     camera.far = maxDim * 200;
     camera.updateProjectionMatrix();
-    controls.target.copy( c );
-    controls.update();
+    viewIndex = boxes.length - 1;
+    views = boxes.map( fitView );
+    const first = views[ viewIndex ];
+    controls.target.copy( first.target );
+    camera.position.copy( first.target ).addScaledVector( VIEW_DIR, first.dist );
 
-    buildDrop = s.y * 3.5; // bricks fall in from above the frame (offscreen)
     addCompareControls();
     maybeAutoPlay();
+  }
+
+  // Orbit target and camera distance that fit `box` in the view, seen along
+  // VIEW_DIR. Each corner needs dist >= its depth toward the camera plus its
+  // sideways (or vertical) offset over the tangent of the half field of view.
+  function fitView( box ) {
+    const c = box.getCenter( new THREE.Vector3() );
+    const tanV = Math.tan( ( camera.fov / 2 ) * Math.PI / 180 ) / FIT_MARGIN;
+    const tanH = tanV * camera.aspect;
+    const right = new THREE.Vector3( 0, 1, 0 ).cross( VIEW_DIR ).normalize();
+    const up = VIEW_DIR.clone().cross( right );
+    const d = new THREE.Vector3();
+    let dist = 0;
+    for ( let i = 0; i < 8; i ++ ) {
+      d.set( i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z ).sub( c );
+      const depth = d.dot( VIEW_DIR );
+      dist = Math.max( dist, depth + Math.abs( d.dot( right ) ) / tanH, depth + Math.abs( d.dot( up ) ) / tanV );
+    }
+    return { target: c, dist };
+  }
+
+  // Eases target and distance toward `view`, keeping the viewing direction, so
+  // it runs alongside the idle spin.
+  const offset = new THREE.Vector3();
+  function followView( view, t ) {
+    offset.subVectors( camera.position, controls.target );
+    const len = offset.length();
+    controls.target.lerp( view.target, t );
+    camera.position.copy( controls.target ).addScaledVector( offset, ( len + ( view.dist - len ) * t ) / len );
   }
 
   // Each brick is the group directly holding a mesh + outline edges. Gather them
@@ -2121,7 +2160,8 @@ function createCompareViewer( container, urls ) {
     if ( seq.length <= 1 ) return null;
     const stagger = THREE.MathUtils.clamp( 8000 / seq.length, 6, 60 );
     const fallDur = 1000; // a touch longer so the higher drop stays graceful
-    const dropHeight = reduceMotion ? 0 : buildDrop;
+    // Each model's bricks fall from above the frame that shows it.
+    const drops = boxes.map( b => reduceMotion ? 0 : ( b.max.y - b.min.y ) * DROP );
 
     // Per-brick start time. Bricks within a model cascade `stagger` apart, but a
     // new model only begins once the previous one has fully landed (+ a gap), so
@@ -2137,13 +2177,14 @@ function createCompareViewer( container, urls ) {
     }
     const totalDur = seq[ seq.length - 1 ].userData.t0 + fallDur;
 
-    buildAnim = { bricks: seq, stagger, fallDur, dropHeight, totalDur, startTime: performance.now(), scrubbing: false, paused: false, progress: 0 };
+    buildAnim = { bricks: seq, stagger, fallDur, drops, totalDur, startTime: performance.now(), scrubbing: false, paused: false, progress: 0 };
     controls.autoRotate = false;
     return buildAnim;
   }
 
   function playBuild() {
     finishBuild();
+    userMoved = false; // every run of the build follows the models again
     const a = ensureCompareTimeline();
     if ( ! a ) return;
     a.startTime = performance.now();
@@ -2155,12 +2196,15 @@ function createCompareViewer( container, urls ) {
   }
 
   function applyBuildAt( elapsed ) {
-    const { bricks: seq, fallDur, dropHeight } = buildAnim;
+    const { bricks: seq, fallDur, drops } = buildAnim;
+    viewIndex = 0;
     for ( let i = 0; i < seq.length; i ++ ) {
       const g = seq[ i ];
       const e = elapsed - g.userData.t0;
       if ( e < 0 ) { g.visible = false; continue; }
       g.visible = true;
+      viewIndex = g.userData.modelIndex; // seq is in model order: frame every model that has started
+      const dropHeight = drops[ g.userData.modelIndex ];
       if ( dropHeight > 0 ) {
         const t = Math.min( 1, e / fallDur );
         const h = dropHeight * ( 1 - t * t );
@@ -2205,6 +2249,7 @@ function createCompareViewer( container, urls ) {
       }
     } ) );
     controls.autoRotate = ! reduceMotion;
+    viewIndex = boxes.length - 1;
     updatePlayBtn();
   }
 
@@ -2281,11 +2326,15 @@ function createCompareViewer( container, urls ) {
 
     // A click (not a drag) pauses or resumes the idle spin.
     let downAt = null;
-    renderer.domElement.addEventListener( 'pointerdown', e => { downAt = { x: e.clientX, y: e.clientY }; } );
+    renderer.domElement.addEventListener( 'pointerdown', e => { downAt = { x: e.clientX, y: e.clientY }; pointerDown = true; } );
+    renderer.domElement.addEventListener( 'pointercancel', () => { pointerDown = false; } );
+    renderer.domElement.addEventListener( 'wheel', () => { userMoved = true; }, { passive: true } ); // zoom
     renderer.domElement.addEventListener( 'pointerup', e => {
       if ( ! downAt ) return;
       const moved = Math.hypot( e.clientX - downAt.x, e.clientY - downAt.y );
       downAt = null;
+      pointerDown = false;
+      if ( moved > 7 ) userMoved = true; // a drag or pinch, not a tap
       if ( moved > 7 || buildAnim ) return;
       controls.autoRotate = ! controls.autoRotate;
     } );
@@ -2299,6 +2348,12 @@ function createCompareViewer( container, urls ) {
       playBuild();
     }
     stepBuild();
+    const now = performance.now();
+    const frames = Math.min( 10, ( now - ( lastFrame || now ) ) / ( 1000 / 60 ) );
+    lastFrame = now;
+    if ( views.length && ! userMoved && ! pointerDown ) {
+      followView( views[ viewIndex ], reduceMotion ? 1 : 1 - Math.pow( 1 - FOLLOW, frames ) );
+    }
     controls.update();
     renderer.render( scene, camera );
   }
@@ -2314,6 +2369,7 @@ function createCompareViewer( container, urls ) {
     renderer.setSize( w, h );
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    views = boxes.map( fitView );
   } ).observe( container );
 }
 
