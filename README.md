@@ -122,7 +122,7 @@ Luca Crippa has added two more versions of System Two: a large one with 1080 bri
 
 <div class="viewer" data-model="/assets/models/quantego-two-1080.mpd.txt" data-smooth-normals="false"></div>
 
-Download the <a href="Quantego-Two-1080/Quantego-Two-1080_instructions.pdf" data-umami-event="Quantego: file download" data-umami-event-kind="pdf" data-umami-event-file="Quantego-Two-1080_instructions.pdf">1080-brick System Two build instructions (PDF, 45 MB)</a> or the <a href="Quantego-Two-1080/Quantego-Two-1080_project.io" data-umami-event="Quantego: file download" data-umami-event-kind="studio" data-umami-event-file="Quantego-Two-1080_project.io">BrickLink Studio file (.io)</a>. You'll find more renders in the [Render](https://github.com/JanLahmann/Quantego/tree/main/Quantego-Two-1080/Render) folder.
+Download the <a href="Quantego-Two-1080/Quantego-Two-1080_instructions.pdf" data-umami-event="Quantego: file download" data-umami-event-kind="pdf" data-umami-event-file="Quantego-Two-1080_instructions.pdf">1080-brick System Two build instructions (PDF, 20 MB)</a> or the <a href="Quantego-Two-1080/Quantego-Two-1080_project.io" data-umami-event="Quantego: file download" data-umami-event-kind="studio" data-umami-event-file="Quantego-Two-1080_project.io">BrickLink Studio file (.io)</a>. You'll find more renders in the [Render](https://github.com/JanLahmann/Quantego/tree/main/Quantego-Two-1080/Render) folder.
 
 ### System Two Mini, 134 bricks
 
