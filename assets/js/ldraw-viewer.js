@@ -749,7 +749,8 @@ function createViewer( container, modelUrl ) {
         let name = '';
         for ( let a = g.parent; a && a !== model.parent; a = a.parent ) {
           if ( a === model ) break;
-          if ( a.name && ! /\.dat$/i.test( a.name ) ) { name = a.name; break; }
+          // Studio names duplicated or mirrored submodels "wing copy 2", "wing_mirrored".
+          if ( a.name && ! /\.dat$/i.test( a.name ) ) { name = a.name.replace( /( copy( \d+)?)?(_mirrored)?$/i, '' ); break; }
         }
         if ( ! name ) continue;
         ( tally[ s ] = tally[ s ] || {} )[ name ] = ( ( tally[ s ] || {} )[ name ] || 0 ) + 1;

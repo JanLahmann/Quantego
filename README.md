@@ -6,12 +6,12 @@ The first version of Quantego was created by Mathilda Lahmann, as mentioned on L
 
 Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1024 bricks), and two more System Two models with 1080 and 134 bricks.
 
-For each of the models, build instructions and a parts list are provided.
+For each of the models, build instructions are provided, and every 3D viewer lists its parts (🧱).
 The instructions, digital pictures, and animations were created with [BrickLink Studio](https://www.bricklink.com/v3/studio/main.page) LEGO digital design software. Part numbers (3001, 4201, etc.) are as on [BrickLink](https://www.bricklink.com/).
 
 ## Compare the models
 
-All three models shown side by side at the same physical scale. Drag to rotate, scroll or pinch to zoom.
+The first three models shown side by side at the same physical scale. Drag to rotate, scroll or pinch to zoom.
 
 <div class="viewer-compare" data-models="/assets/models/quantego-one.mpd.txt,/assets/models/quantego-two.mpd.txt,/assets/models/quantego-two-1024.mpd.txt"></div>
 
