@@ -143,7 +143,7 @@ function parseShareHash() {
   return out.v ? out : null;
 }
 
-const pendingShare = parseShareHash();
+let pendingShare = parseShareHash(); // cleared once its viewer applied it
 
 // ---------------------------------------------------------------------------
 // "Anatomy of a quantum computer" tour content, keyed by model slug (the model
@@ -324,6 +324,7 @@ function createViewer( container, modelUrl ) {
   let running = false;
 
   const isMine = ! isPsiViewer && pendingShare && pendingShare.v === slug ? pendingShare : null;
+  if ( isMine ) pendingShare = null; // a rebuilt viewer (see dispose) must not jump back to it
   if ( isMine ) hasAutoPlayed = true; // a shared view takes precedence over autoplay
 
   const loader = new LDrawLoader();
@@ -331,6 +332,10 @@ function createViewer( container, modelUrl ) {
   // 1024-brick model). Heavy models opt out via data-smooth-normals="false" to
   // avoid a multi-second main-thread freeze on load.
   loader.smoothNormals = container.dataset.smoothNormals !== 'false';
+  const initialClass = container.className;
+  const ac = new AbortController(); // removes the document/window listeners on dispose
+  const { signal } = ac;
+  let disposed = false;
   container.classList.add( 'is-loading' );
 
   loader.load( modelUrl, onLoad, undefined, onError );
@@ -342,6 +347,7 @@ function createViewer( container, modelUrl ) {
   }
 
   function onLoad( group ) {
+    if ( disposed ) { disposeObject( group ); return; }
     container.classList.remove( 'is-loading' );
     model = group;
     mergePartGroups( model );
@@ -1202,7 +1208,7 @@ function createViewer( container, modelUrl ) {
     }
     partsPanel.appendChild( list );
     placePartsPanel();
-    document.addEventListener( 'fullscreenchange', placePartsPanel );
+    document.addEventListener( 'fullscreenchange', placePartsPanel, { signal } );
   }
 
   // Like the tour card, the parts list lives below the viewer in the page
@@ -1330,7 +1336,7 @@ function createViewer( container, modelUrl ) {
       // The card lives below the viewer, outside the frame, so it never covers
       // the model. Fullscreen has no "below", so it reparents as an overlay.
       container.insertAdjacentElement( 'afterend', card );
-      document.addEventListener( 'fullscreenchange', placeTourCard );
+      document.addEventListener( 'fullscreenchange', placeTourCard, { signal } );
       tour = { spots, dotsEl, card, open: false, idx: - 1, revealRestore: null };
     }
     tour.open = true;
@@ -1882,7 +1888,7 @@ function createViewer( container, modelUrl ) {
         };
         pulseRestore = restore;
         setTimeout( () => { if ( pulseRestore === restore ) { restore(); pulseRestore = null; } }, DUR );
-      } );
+      }, { signal } );
     }
   }
 
@@ -1992,6 +1998,33 @@ function createViewer( container, modelUrl ) {
     camera.updateProjectionMatrix();
   } );
   ro.observe( container );
+
+  // Frees the model and the WebGL context and empties the container, so it
+  // can be built again from scratch. The superposition twin is left alone:
+  // its geometry is shared through twinCache.
+  return function dispose() {
+    disposed = true;
+    stop();
+    ac.abort();
+    visObserver.disconnect();
+    ro.disconnect();
+    controls.dispose();
+    if ( model ) disposeObject( model );
+    renderer.dispose();
+    renderer.forceContextLoss();
+    if ( partsPanel ) partsPanel.remove();
+    if ( tour ) tour.card.remove();
+    container.replaceChildren();
+    container.className = initialClass;
+  };
+}
+
+// Frees the GPU buffers and materials of a loaded model.
+function disposeObject( root ) {
+  root.traverse( o => {
+    if ( o.geometry ) o.geometry.dispose();
+    if ( o.material ) [].concat( o.material ).forEach( m => m.dispose() );
+  } );
 }
 
 // Loads several models into one scene at their true relative scale (LDraw units
@@ -2044,11 +2077,16 @@ function createCompareViewer( container, urls ) {
   const DROP = 3.5; // bricks fall from this many frame heights up (offscreen)
   const MODEL_GAP = 600; // ms pause after a model finishes before the next starts
 
+  const initialClass = container.className;
+  let disposed = false;
   container.classList.add( 'is-loading' );
   urls.forEach( ( url, i ) => {
     const loader = new LDrawLoader();
     loader.smoothNormals = false; // keep the combined (incl. 1024) scene snappy
-    loader.load( url, g => { mergePartGroups( g ); loaded[ i ] = g; if ( loaded.every( Boolean ) ) layout(); },
+    loader.load( url, g => {
+      if ( disposed ) { disposeObject( g ); return; }
+      mergePartGroups( g ); loaded[ i ] = g; if ( loaded.every( Boolean ) ) layout();
+    },
       undefined, err => console.error( 'LDraw compare load failed for', url, err ) );
   } );
 
@@ -2358,19 +2396,35 @@ function createCompareViewer( container, urls ) {
     renderer.render( scene, camera );
   }
 
-  new IntersectionObserver( entries => {
+  const visObserver = new IntersectionObserver( entries => {
     running = entries[ 0 ].isIntersecting;
     if ( running ) { renderLoop(); maybeAutoPlay(); }
-  }, { threshold: 0.02 } ).observe( container );
+  }, { threshold: 0.02 } );
+  visObserver.observe( container );
 
-  new ResizeObserver( () => {
+  const ro = new ResizeObserver( () => {
     const w = container.clientWidth, h = container.clientHeight;
     if ( w === 0 || h === 0 ) return;
     renderer.setSize( w, h );
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     views = boxes.map( fitView );
-  } ).observe( container );
+  } );
+  ro.observe( container );
+
+  // Same as createViewer's dispose: free the models and the WebGL context.
+  return function dispose() {
+    disposed = true;
+    running = false;
+    visObserver.disconnect();
+    ro.disconnect();
+    controls.dispose();
+    loaded.forEach( g => g && disposeObject( g ) );
+    renderer.dispose();
+    renderer.forceContextLoss();
+    container.replaceChildren();
+    container.className = initialClass;
+  };
 }
 
 function initAll() {
@@ -2383,12 +2437,31 @@ function initAll() {
     a.rel = 'noopener';
   }
 
+  // Viewers are built when they come near the screen and torn down again when
+  // they are far from it (several screens away), so a phone never holds every
+  // model of the page at once. A torn-down viewer is built afresh on return.
+  const live = new Map(); // container -> dispose()
+  const build = ( el, observer, create ) => {
+    observer.unobserve( el );
+    live.set( el, create() );
+    far.observe( el );
+  };
+  const far = new IntersectionObserver( entries => {
+    for ( const entry of entries ) {
+      const el = entry.target;
+      if ( entry.isIntersecting || ! live.has( el ) ) continue;
+      far.unobserve( el );
+      live.get( el )();
+      live.delete( el );
+      ( el.classList.contains( 'viewer-compare' ) ? lazyCompare : lazy ).observe( el );
+    }
+  }, { rootMargin: '300% 0px' } );
+
   const lazy = new IntersectionObserver( ( entries, observer ) => {
     for ( const entry of entries ) {
       if ( ! entry.isIntersecting ) continue;
       const el = entry.target;
-      observer.unobserve( el );
-      createViewer( el, el.dataset.model );
+      build( el, observer, () => createViewer( el, el.dataset.model ) );
     }
   }, { rootMargin: '200px' } );
 
@@ -2401,8 +2474,7 @@ function initAll() {
     for ( const entry of entries ) {
       if ( ! entry.isIntersecting ) continue;
       const el = entry.target;
-      observer.unobserve( el );
-      createCompareViewer( el, el.dataset.models.split( ',' ).map( s => s.trim() ).filter( Boolean ) );
+      build( el, observer, () => createCompareViewer( el, el.dataset.models.split( ',' ).map( s => s.trim() ).filter( Boolean ) ) );
     }
   }, { threshold: 0.25 } );
   document.querySelectorAll( '.viewer-compare[data-models]' ).forEach( el => lazyCompare.observe( el ) );
@@ -2411,7 +2483,7 @@ function initAll() {
   if ( pendingShare ) {
     const el = [ ...document.querySelectorAll( '.viewer[data-model]' ) ]
       .find( el => ( el.dataset.model || '' ).includes( pendingShare.v ) );
-    if ( el ) { lazy.unobserve( el ); createViewer( el, el.dataset.model ); }
+    if ( el ) build( el, lazy, () => createViewer( el, el.dataset.model ) );
   }
 
   // The quantum circuit simulator is its own module, fetched only when the
