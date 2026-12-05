@@ -1,7 +1,7 @@
 The first version of Quantego was created by Mathilda Lahmann, as mentioned on LinkedIn in [December 2021](https://www.linkedin.com/feed/update/urn:li:activity:6875070856679231488/) and in [April 2022](https://www.linkedin.com/feed/update/urn:li:activity:6920362102687723520/).
 
 <p align="center">
-  <img src="First-Quantego.webp" alt="The first Quantego, a LEGO model of IBM Quantum System One, next to a bag of white LEGO bricks" width="300" height="225" fetchpriority="high"/>
+  <img src="First-Quantego.webp" alt="The first Quantego, a LEGO model of IBM Quantum System One, next to a bag of white LEGO bricks" width="225" height="300" fetchpriority="high"/>
 </p>
 
 Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1024 bricks), and two more System Two models with 1080 and 134 bricks.
