@@ -11,7 +11,8 @@ it has any transparency (/SMask, /Mask, /ImageMask), is not 3-channel RGB, or
 would not get smaller. Page content streams are not rewritten.
 Needs PyMuPDF (fitz) and Pillow.
 
-Used for Quantego-Two-1080_instructions.pdf: 1600 px, quality 70, 45 MB -> 20 MB.
+Used with the defaults (1600 px, quality 70) for Quantego-Two-1080_instructions.pdf
+(45 MB -> 20 MB) and Quantego-Two-1024_v3_instructions.pdf (52 MB -> 21 MB).
 """
 import argparse, io, os, sys
 import fitz
