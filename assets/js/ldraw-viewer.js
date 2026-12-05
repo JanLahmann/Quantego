@@ -1992,6 +1992,8 @@ function createViewer( container, modelUrl ) {
     camera.updateProjectionMatrix();
   } );
   ro.observe( container );
+
+  return renderer;
 }
 
 // Loads several models into one scene at their true relative scale (LDraw units
@@ -2371,6 +2373,8 @@ function createCompareViewer( container, urls ) {
     camera.updateProjectionMatrix();
     views = boxes.map( fitView );
   } ).observe( container );
+
+  return renderer;
 }
 
 function initAll() {
@@ -2383,14 +2387,33 @@ function initAll() {
     a.rel = 'noopener';
   }
 
+  // Viewers are built when they come near the screen and never torn down (that
+  // would lose the visitor's camera, step and tour). But a viewer far from the
+  // screen gives up its WebGL context, and with it the GPU copy of its model,
+  // so a phone holds only the nearby models on the GPU. three.js uploads
+  // everything again when the context is restored.
+  const BUILD_MARGIN = '200px';
+  const RELEASE_MARGIN = '300% 0px'; // must stay larger than BUILD_MARGIN
+  const renderers = new Map(); // container -> its WebGLRenderer
+  const released = new Set();
+  const far = new IntersectionObserver( entries => {
+    for ( const { target: el, isIntersecting } of entries ) {
+      const r = renderers.get( el );
+      if ( isIntersecting && released.has( el ) ) { released.delete( el ); r.forceContextRestore(); }
+      else if ( ! isIntersecting && ! released.has( el ) ) { released.add( el ); r.forceContextLoss(); }
+    }
+  }, { rootMargin: RELEASE_MARGIN } );
+  const build = ( el, observer, create ) => {
+    observer.unobserve( el );
+    renderers.set( el, create() );
+    far.observe( el );
+  };
+
   const lazy = new IntersectionObserver( ( entries, observer ) => {
     for ( const entry of entries ) {
-      if ( ! entry.isIntersecting ) continue;
-      const el = entry.target;
-      observer.unobserve( el );
-      createViewer( el, el.dataset.model );
+      if ( entry.isIntersecting ) build( entry.target, observer, () => createViewer( entry.target, entry.target.dataset.model ) );
     }
-  }, { rootMargin: '200px' } );
+  }, { rootMargin: BUILD_MARGIN } );
 
   document.querySelectorAll( '.viewer[data-model]' ).forEach( el => lazy.observe( el ) );
 
@@ -2401,8 +2424,7 @@ function initAll() {
     for ( const entry of entries ) {
       if ( ! entry.isIntersecting ) continue;
       const el = entry.target;
-      observer.unobserve( el );
-      createCompareViewer( el, el.dataset.models.split( ',' ).map( s => s.trim() ).filter( Boolean ) );
+      build( el, observer, () => createCompareViewer( el, el.dataset.models.split( ',' ).map( s => s.trim() ).filter( Boolean ) ) );
     }
   }, { threshold: 0.25 } );
   document.querySelectorAll( '.viewer-compare[data-models]' ).forEach( el => lazyCompare.observe( el ) );
@@ -2411,7 +2433,7 @@ function initAll() {
   if ( pendingShare ) {
     const el = [ ...document.querySelectorAll( '.viewer[data-model]' ) ]
       .find( el => ( el.dataset.model || '' ).includes( pendingShare.v ) );
-    if ( el ) { lazy.unobserve( el ); createViewer( el, el.dataset.model ); }
+    if ( el ) build( el, lazy, () => createViewer( el, el.dataset.model ) );
   }
 
   // The quantum circuit simulator is its own module, fetched only when the
