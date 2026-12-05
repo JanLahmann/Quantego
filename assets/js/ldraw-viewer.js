@@ -2019,6 +2019,18 @@ function createCompareViewer( container, urls ) {
   controls.autoRotate = ! reduceMotion;
   controls.autoRotateSpeed = 0.8;
 
+  // Like createViewer: only a gesture that really moved the camera stops the
+  // camera from following the build; a plain click does not.
+  controls.addEventListener( 'start', () => {
+    gestureFrom = { p: camera.position.clone(), t: controls.target.clone() };
+  } );
+  controls.addEventListener( 'end', () => {
+    if ( ! gestureFrom ) return;
+    const moved = camera.position.distanceTo( gestureFrom.p ) + controls.target.distanceTo( gestureFrom.t );
+    if ( views.length && moved > views[ viewIndex ].dist * 0.01 ) userMoved = true;
+    gestureFrom = null;
+  } );
+
   const holder = new THREE.Group();
   scene.add( holder );
   const loaded = new Array( urls.length ).fill( null );
@@ -2031,7 +2043,16 @@ function createCompareViewer( container, urls ) {
   let restartAt = null; // timestamp to auto-replay at (endless loop), or null
   let hasAutoPlayed = false;
 
+  let boxes = []; // boxes[k]: bounding box of models 0..k at rest
+  let views = []; // views[k]: framing of boxes[k] (fitView), redone on resize
+  let viewIndex = 0; // the camera eases toward views[viewIndex]
+  let userMoved = false; // the visitor moved the camera: stop following the build
+  let gestureFrom = null; // camera pose when a drag or zoom started
+
   const LOOP_DELAY = 3000; // ms to hold the finished row before looping
+  const FIT_MARGIN = 1.1; // room around the framed models
+  const VIEW_DIR = new THREE.Vector3( 0.25, 0.4, 1 ).normalize();
+  const FOLLOW = reduceMotion ? 1 : 0.04; // share of the way the camera moves per frame
   const MODEL_GAP = 600; // ms pause after a model finishes before the next starts
 
   container.classList.add( 'is-loading' );
@@ -2045,7 +2066,6 @@ function createCompareViewer( container, urls ) {
   function layout() {
     container.classList.remove( 'is-loading' );
     const box = new THREE.Box3();
-    const v = new THREE.Vector3();
     let cursor = 0, gap = 0;
 
     loaded.forEach( g => {
@@ -2068,21 +2088,42 @@ function createCompareViewer( container, urls ) {
     holder.position.x = - total / 2;
 
     holder.updateMatrixWorld( true );
-    const all = new THREE.Box3().setFromObject( holder );
-    const c = all.getCenter( new THREE.Vector3() );
-    const s = all.getSize( v );
+    // boxes[k] holds models 0..k, so the build can zoom out model by model.
+    const upTo = new THREE.Box3();
+    boxes = loaded.map( g => upTo.union( new THREE.Box3().setFromObject( g ) ).clone() );
+    const s = upTo.getSize( new THREE.Vector3() );
     const maxDim = Math.max( s.x, s.y, s.z );
-    const dist = ( s.x / 2 ) / Math.tan( ( camera.fov / 2 ) * Math.PI / 180 ) * 1.15;
-    camera.position.set( c.x + dist * 0.25, c.y + s.y * 0.4, c.z + dist );
     camera.near = maxDim / 200;
     camera.far = maxDim * 200;
     camera.updateProjectionMatrix();
-    controls.target.copy( c );
-    controls.update();
+    viewIndex = boxes.length - 1;
+    views = boxes.map( fitView );
+    const first = views[ viewIndex ];
+    controls.target.copy( first.target );
+    camera.position.copy( first.target ).addScaledVector( VIEW_DIR, first.dist );
 
     buildDrop = s.y * 3.5; // bricks fall in from above the frame (offscreen)
     addCompareControls();
     maybeAutoPlay();
+  }
+
+  // Orbit target and camera distance that fit `box` in the view. Checks width
+  // against the horizontal field of view, so a wide row fills a wide viewer.
+  function fitView( box ) {
+    const s = box.getSize( new THREE.Vector3() );
+    const tanV = Math.tan( ( camera.fov / 2 ) * Math.PI / 180 );
+    const dist = Math.max( ( s.x / 2 ) / ( tanV * camera.aspect ), ( s.y / 2 ) / tanV ) * FIT_MARGIN + s.z / 2;
+    return { target: box.getCenter( new THREE.Vector3() ), dist };
+  }
+
+  // Eases target and distance toward `view`, keeping the viewing direction, so
+  // it runs alongside the idle spin.
+  const offset = new THREE.Vector3();
+  function followView( view ) {
+    offset.subVectors( camera.position, controls.target );
+    const len = offset.length();
+    controls.target.lerp( view.target, FOLLOW );
+    camera.position.copy( controls.target ).addScaledVector( offset, ( len + ( view.dist - len ) * FOLLOW ) / len );
   }
 
   // Each brick is the group directly holding a mesh + outline edges. Gather them
@@ -2156,11 +2197,13 @@ function createCompareViewer( container, urls ) {
 
   function applyBuildAt( elapsed ) {
     const { bricks: seq, fallDur, dropHeight } = buildAnim;
+    viewIndex = 0;
     for ( let i = 0; i < seq.length; i ++ ) {
       const g = seq[ i ];
       const e = elapsed - g.userData.t0;
       if ( e < 0 ) { g.visible = false; continue; }
       g.visible = true;
+      viewIndex = g.userData.modelIndex; // seq is in model order: frame every model that has started
       if ( dropHeight > 0 ) {
         const t = Math.min( 1, e / fallDur );
         const h = dropHeight * ( 1 - t * t );
@@ -2205,12 +2248,13 @@ function createCompareViewer( container, urls ) {
       }
     } ) );
     controls.autoRotate = ! reduceMotion;
+    viewIndex = boxes.length - 1;
     updatePlayBtn();
   }
 
   function togglePlay() {
     if ( ! loaded.every( Boolean ) ) return;
-    if ( ! buildAnim ) { playBuild(); return; }
+    if ( ! buildAnim ) { userMoved = false; playBuild(); return; }
     if ( buildAnim.paused ) {
       buildAnim.paused = false;
       buildAnim.startTime = performance.now() - buildAnim.progress * buildAnim.totalDur;
@@ -2299,6 +2343,7 @@ function createCompareViewer( container, urls ) {
       playBuild();
     }
     stepBuild();
+    if ( views.length && ! userMoved && ! gestureFrom ) followView( views[ viewIndex ] );
     controls.update();
     renderer.render( scene, camera );
   }
@@ -2314,6 +2359,7 @@ function createCompareViewer( container, urls ) {
     renderer.setSize( w, h );
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    views = boxes.map( fitView );
   } ).observe( container );
 }
 
