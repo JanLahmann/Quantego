@@ -182,6 +182,27 @@ const ANATOMY = {
   ],
 };
 
+// The 1080-brick model and the Mini share the 1024 model's chandelier, rack
+// and wing stops; their own submodels are named the same way in Studio.
+{
+  const stop = title => ANATOMY[ 'quantego-two-1024' ].find( s => s.title === title );
+  const floor = { title: 'Floor', color: [ '0', '15' ], pick: 'side', at: [ 0.5, 0.05, 0.5 ], body: 'The machine stands on a raised floor: power feeds, cabling and vibration isolation, much of a quantum data center\'s engineering, stay out of sight beneath it.' };
+  ANATOMY[ 'quantego-two-1080' ] = [
+    floor,
+    { ...stop( 'Cryogenic chandelier' ), body: 'Behind the open doors hang three "chandeliers": gold-plated stages, each roughly ten times colder than the one above, stepping down from room temperature to ~15 millikelvin at the quantum chip. The first System Two runs three IBM Quantum Heron processors side by side.' },
+    stop( 'Cryogenic rack' ),
+    { title: 'Cooling lines', group: 'tube', pick: 'top', at: [ 0.5, 0.9, 0.5 ], body: 'The silver pipes overhead belong to the cooling system: they carry the helium mixture between the cryogenic racks and the cryostats. The microwave cabling that talks to the qubits runs deep inside, along the chandeliers.' },
+    stop( 'Service wings' ),
+  ];
+  ANATOMY[ 'quantego-two-mini' ] = [
+    floor,
+    { ...stop( 'Cryogenic chandelier' ), body: 'Even at 134 bricks, the cryostat is open: inside hangs the gold "chandelier" whose stages step down from room temperature to ~15 millikelvin at the quantum chip.' },
+    { title: 'Cryogenic rack', color: [ '72' ], pick: 'side', at: [ 0.9, 0.4, 0.5 ], body: 'The dark wall stands in for the cryogenic racks: the pumps, valves and helium plumbing that keep the dilution refrigerators cold around the clock.' },
+    { title: 'Cooling lines', color: [ '80' ], pick: 'top', at: [ 0.6, 0.9, 0.5 ], body: 'The silver bars on top are the cooling lines that link the racks to the cryostat.' },
+    { ...stop( 'Service wings' ), body: 'The wings around the core give technicians access to wiring and cryogenics. In the real System Two they are modules that can be combined and extended.' },
+  ];
+}
+
 // ---------------------------------------------------------------------------
 // The superposition easter egg overlays two *different* machines — System One
 // and System Two, ghosted into one image — and measuring collapses to either.
