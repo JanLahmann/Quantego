@@ -4,7 +4,7 @@ The first version of Quantego was created by Mathilda Lahmann, as mentioned on L
   <img src="First-Quantego.webp" alt="The first Quantego, a LEGO model of IBM Quantum System One, next to a bag of white LEGO bricks" width="225" height="300" fetchpriority="high"/>
 </p>
 
-Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1080 bricks), its earlier 1024-brick version, and a System Two Mini (134 bricks).
+Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1080 bricks), an earlier 1024-brick version of that model, and a System Two Mini (134 bricks).
 
 For each of the models, build instructions are provided, and every 3D viewer lists its parts (🧱).
 The instructions, digital pictures, and animations were created with [BrickLink Studio](https://www.bricklink.com/v3/studio/main.page) LEGO digital design software. Part numbers (3001, 4201, etc.) are as on [BrickLink](https://www.bricklink.com/).
@@ -30,7 +30,7 @@ All five models shown side by side at the same physical scale. Drag to rotate, s
 
 <div class="viewer" data-model="/assets/models/quantego-one.mpd.txt" data-ar="/assets/models/quantego-one.glb" data-ar-ios="/assets/models/quantego-one.usdz"></div>
 
-💡 **This 3D viewer is interactive — like all of them on this page.** Drag to rotate (a click on the background pauses or resumes the slow spin) and step through the build with the ‹ › buttons — they place or remove one brick at a time. Switch the play bar from **Bricks** to **Steps** and ▶, the progress bar and ‹ › work on whole building steps instead: every step highlights its new bricks and lists exactly which parts to add, like interactive build instructions — and the fastest way to jump to a specific step, especially in the 1024-brick model. Click any brick to identify it, open the 🧱 parts list, or take the ℹ️ tour to learn what each part of a real quantum computer does. The 📸 button saves a snapshot, and 🔗 copies a link to your exact view.
+💡 **This 3D viewer is interactive — like all of them on this page.** Drag to rotate (a click on the background pauses or resumes the slow spin) and step through the build with the ‹ › buttons — they place or remove one brick at a time. Switch the play bar from **Bricks** to **Steps** and ▶, the progress bar and ‹ › work on whole building steps instead: every step highlights its new bricks and lists exactly which parts to add, like interactive build instructions — and the fastest way to jump to a specific step, especially in the large 1080- and 1024-brick models. Click any brick to identify it, open the 🧱 parts list, or take the ℹ️ tour to learn what each part of a real quantum computer does. The 📸 button saves a snapshot, and 🔗 copies a link to your exact view.
 
 ### Build instructions 
 Download the <a href="Quantego-One/Quantego-One-v05-instructions.pdf" data-umami-event="Quantego: file download" data-umami-event-kind="pdf" data-umami-event-file="Quantego-One-v05-instructions.pdf">System One build instructions (PDF)</a>.
@@ -80,7 +80,7 @@ The digital design file is the <a href="Quantego-Two/Quantego-Two.io" data-umami
 
 ## System Two, 1024 bricks
 
-💡 **Looking for the high-end build?** We recommend the [1080-brick model](#system-two-1080-bricks), Luca's newer version of System Two. The 1024-brick model in this section is its earlier version, and its instructions and files stay available here.
+💡 **Looking for the high-end build?** We recommend the [1080-brick model](#system-two-1080-bricks), Luca Crippa's newer version of System Two. This 1024-brick model is the earlier version; its instructions and files remain available below.
 
 [Luca Crippa](https://www.linkedin.com/in/luca-crippa-a29a98a2/) has designed a sophisticated and beautiful 1024-brick model of IBM Quantum System Two.
 
