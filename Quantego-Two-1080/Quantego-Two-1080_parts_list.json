@@ -44,22 +44,37 @@
         "quantity": "5"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4211356",
+        "quantity": "15"
+    },
+    {
+=======
+>>>>>>> upstream/main
         "elementId": "243101",
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4211360",
+        "quantity": "1"
+=======
         "elementId": "4211356",
         "quantity": "15"
+>>>>>>> upstream/main
     },
     {
         "elementId": "4211067",
         "quantity": "6"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "4211360",
         "quantity": "1"
     },
     {
+>>>>>>> upstream/main
         "elementId": "6313191",
         "quantity": "2"
     },
@@ -72,6 +87,13 @@
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6528712",
+        "quantity": "1"
+    },
+    {
+=======
+>>>>>>> upstream/main
         "elementId": "6510218",
         "quantity": "6"
     },
@@ -92,7 +114,11 @@
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6210590",
+=======
         "elementId": "6008715",
+>>>>>>> upstream/main
         "quantity": "3"
     },
     {
@@ -136,14 +162,24 @@
         "quantity": "19"
     },
     {
-        "elementId": "4211063",
-        "quantity": "3"
-    },
-    {
+<<<<<<< HEAD
         "elementId": "302326",
         "quantity": "4"
     },
     {
+=======
+>>>>>>> upstream/main
+        "elementId": "4211063",
+        "quantity": "3"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "302326",
+        "quantity": "4"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "302301",
         "quantity": "1"
     },
@@ -180,16 +216,26 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+        "elementId": "306901",
+        "quantity": "3"
+=======
         "elementId": "4211414",
         "quantity": "5"
+>>>>>>> upstream/main
     },
     {
         "elementId": "4211052",
         "quantity": "5"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4211414",
+        "quantity": "5"
+=======
         "elementId": "306901",
         "quantity": "3"
+>>>>>>> upstream/main
     },
     {
         "elementId": "307001",
@@ -228,11 +274,19 @@
         "quantity": "1"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6566344",
+        "quantity": "2"
+    },
+    {
+        "elementId": "6535533",
+=======
         "elementId": "6008715",
         "quantity": "2"
     },
     {
         "elementId": "6008715",
+>>>>>>> upstream/main
         "quantity": "3"
     },
     {
@@ -245,7 +299,11 @@
     },
     {
         "elementId": "4211564",
+<<<<<<< HEAD
+        "quantity": "24"
+=======
         "quantity": "16"
+>>>>>>> upstream/main
     },
     {
         "elementId": "4495930",
@@ -284,14 +342,24 @@
         "quantity": "16"
     },
     {
-        "elementId": "4210998",
-        "quantity": "6"
-    },
-    {
+<<<<<<< HEAD
         "elementId": "4211425",
         "quantity": "5"
     },
     {
+=======
+>>>>>>> upstream/main
+        "elementId": "4210998",
+        "quantity": "6"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "4211425",
+        "quantity": "5"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "362326",
         "quantity": "3"
     },
@@ -332,18 +400,32 @@
         "quantity": "1"
     },
     {
-        "elementId": "6008715",
+<<<<<<< HEAD
+        "elementId": "4211444",
         "quantity": "2"
-    },
-    {
-        "elementId": "371026",
-        "quantity": "1"
     },
     {
         "elementId": "4211445",
         "quantity": "12"
     },
     {
+=======
+        "elementId": "6008715",
+        "quantity": "2"
+    },
+    {
+>>>>>>> upstream/main
+        "elementId": "371026",
+        "quantity": "1"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "4211445",
+        "quantity": "12"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "6275844",
         "quantity": "1"
     },
@@ -356,14 +438,24 @@
         "quantity": "11"
     },
     {
-        "elementId": "4211462",
-        "quantity": "3"
-    },
-    {
+<<<<<<< HEAD
         "elementId": "4210678",
         "quantity": "8"
     },
     {
+=======
+>>>>>>> upstream/main
+        "elementId": "4211462",
+        "quantity": "3"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "4210678",
+        "quantity": "8"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "4211466",
         "quantity": "1"
     },
@@ -372,14 +464,24 @@
         "quantity": "2"
     },
     {
-        "elementId": "6167643",
-        "quantity": "9"
-    },
-    {
+<<<<<<< HEAD
         "elementId": "6340546",
         "quantity": "6"
     },
     {
+=======
+>>>>>>> upstream/main
+        "elementId": "6167643",
+        "quantity": "9"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "6340546",
+        "quantity": "6"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "6102449",
         "quantity": "3"
     },
@@ -436,10 +538,13 @@
         "quantity": "6"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "6008715",
         "quantity": "8"
     },
     {
+>>>>>>> upstream/main
         "elementId": "6146223",
         "quantity": "5"
     },
@@ -460,6 +565,13 @@
         "quantity": "6"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4514846",
+        "quantity": "3"
+    },
+    {
+=======
+>>>>>>> upstream/main
         "elementId": "4514845",
         "quantity": "1"
     },
@@ -468,10 +580,13 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "4514846",
         "quantity": "3"
     },
     {
+>>>>>>> upstream/main
         "elementId": "4552348",
         "quantity": "1"
     },
@@ -492,18 +607,29 @@
         "quantity": "5"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6360111",
+        "quantity": "6"
+    },
+    {
+        "elementId": "6051507",
+        "quantity": "15"
+=======
         "elementId": "6335378",
         "quantity": "3"
     },
     {
         "elementId": "6360111",
         "quantity": "6"
+>>>>>>> upstream/main
     },
     {
         "elementId": "4210633",
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "614126",
         "quantity": "9"
     },
@@ -512,12 +638,22 @@
         "quantity": "24"
     },
     {
+>>>>>>> upstream/main
         "elementId": "614101",
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6240206",
+        "quantity": "24"
+    },
+    {
+        "elementId": "614126",
+        "quantity": "9"
+=======
         "elementId": "6051507",
         "quantity": "15"
+>>>>>>> upstream/main
     },
     {
         "elementId": "4558169",
@@ -528,6 +664,13 @@
         "quantity": "6"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6319336",
+        "quantity": "3"
+    },
+    {
+=======
+>>>>>>> upstream/main
         "elementId": "4538126",
         "quantity": "12"
     },
@@ -556,11 +699,19 @@
         "quantity": "6"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4210651",
+        "quantity": "6"
+    },
+    {
+        "elementId": "663626",
+=======
         "elementId": "663626",
         "quantity": "6"
     },
     {
         "elementId": "4210651",
+>>>>>>> upstream/main
         "quantity": "6"
     },
     {
@@ -572,19 +723,33 @@
         "quantity": "19"
     },
     {
-        "elementId": "6318584",
-        "quantity": "16"
-    },
-    {
+<<<<<<< HEAD
         "elementId": "6332042",
         "quantity": "7"
     },
     {
+=======
+>>>>>>> upstream/main
+        "elementId": "6318584",
+        "quantity": "16"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "6332042",
+        "quantity": "7"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "6336539",
         "quantity": "4"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6539381",
+=======
         "elementId": "6008715",
+>>>>>>> upstream/main
         "quantity": "3"
     },
     {
@@ -592,15 +757,22 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "6528721",
         "quantity": "1"
     },
     {
+>>>>>>> upstream/main
         "elementId": "6372029",
         "quantity": "4"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6596684",
+=======
         "elementId": "6008715",
+>>>>>>> upstream/main
         "quantity": "3"
     },
     {
@@ -608,27 +780,45 @@
         "quantity": "3"
     },
     {
-        "elementId": "4560183",
-        "quantity": "6"
-    },
-    {
+<<<<<<< HEAD
         "elementId": "4560178",
         "quantity": "1"
     },
     {
+=======
+>>>>>>> upstream/main
+        "elementId": "4560183",
+        "quantity": "6"
+    },
+    {
+<<<<<<< HEAD
+=======
+        "elementId": "4560178",
+        "quantity": "1"
+    },
+    {
+>>>>>>> upstream/main
         "elementId": "6261353",
         "quantity": "8"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "4654582",
         "quantity": "6"
     },
     {
+>>>>>>> upstream/main
         "elementId": "6214341",
         "quantity": "1"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4654582",
+        "quantity": "6"
+=======
         "elementId": "6008715",
         "quantity": ""
+>>>>>>> upstream/main
     }
 ]

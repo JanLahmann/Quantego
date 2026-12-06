@@ -72,16 +72,26 @@
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4211052",
+        "quantity": "2"
+=======
         "elementId": "306901",
         "quantity": "3"
+>>>>>>> upstream/main
     },
     {
         "elementId": "4211414",
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "306901",
+        "quantity": "3"
+=======
         "elementId": "4211052",
         "quantity": "2"
+>>>>>>> upstream/main
     },
     {
         "elementId": "307001",
@@ -100,11 +110,19 @@
         "quantity": "1"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4211001",
+        "quantity": "1"
+    },
+    {
+        "elementId": "4211445",
+=======
         "elementId": "4211445",
         "quantity": "1"
     },
     {
         "elementId": "4211001",
+>>>>>>> upstream/main
         "quantity": "1"
     },
     {
@@ -112,11 +130,19 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6340546",
+        "quantity": "1"
+    },
+    {
+        "elementId": "6167643",
+=======
         "elementId": "6167643",
         "quantity": "1"
     },
     {
         "elementId": "6340546",
+>>>>>>> upstream/main
         "quantity": "1"
     },
     {
@@ -140,7 +166,11 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6439041",
+=======
         "elementId": "6008715",
+>>>>>>> upstream/main
         "quantity": "1"
     },
     {
@@ -152,11 +182,19 @@
         "quantity": "1"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6510140",
+        "quantity": "1"
+    },
+    {
+        "elementId": "6510145",
+=======
         "elementId": "6510145",
         "quantity": "1"
     },
     {
         "elementId": "6510140",
+>>>>>>> upstream/main
         "quantity": "1"
     },
     {
@@ -164,11 +202,22 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6167641",
+        "quantity": "3"
+    },
+    {
+=======
+>>>>>>> upstream/main
         "elementId": "617901",
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "6474270",
+=======
         "elementId": "6008715",
+>>>>>>> upstream/main
         "quantity": "3"
     },
     {
@@ -188,6 +237,8 @@
         "quantity": "2"
     },
     {
+<<<<<<< HEAD
+=======
         "elementId": "6008715",
         "quantity": "3"
     },
@@ -196,6 +247,7 @@
         "quantity": "3"
     },
     {
+>>>>>>> upstream/main
         "elementId": "4560184",
         "quantity": "2"
     },
@@ -204,6 +256,13 @@
         "quantity": "3"
     },
     {
+<<<<<<< HEAD
+        "elementId": "4560178",
+        "quantity": "3"
+    },
+    {
+=======
+>>>>>>> upstream/main
         "elementId": "6126046",
         "quantity": "2"
     },
@@ -214,9 +273,12 @@
     {
         "elementId": "4654582",
         "quantity": "1"
+<<<<<<< HEAD
+=======
     },
     {
         "elementId": "6008715",
         "quantity": ""
+>>>>>>> upstream/main
     }
 ]
