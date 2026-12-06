@@ -4,7 +4,7 @@ The first version of Quantego was created by Mathilda Lahmann, as mentioned on L
   <img src="First-Quantego.webp" alt="The first Quantego, a LEGO model of IBM Quantum System One, next to a bag of white LEGO bricks" width="225" height="300" fetchpriority="high"/>
 </p>
 
-Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1024 bricks), and two more System Two models with 1080 and 134 bricks.
+Currently, we feature five different versions: a LEGO model of IBM Quantum System *One* (49 bricks), a model of IBM Quantum System *Two* (105 bricks), a much more sophisticated, high-end model of IBM Quantum System Two (1080 bricks), its earlier 1024-brick version, and a System Two Mini (134 bricks).
 
 For each of the models, build instructions are provided, and every 3D viewer lists its parts (🧱).
 The instructions, digital pictures, and animations were created with [BrickLink Studio](https://www.bricklink.com/v3/studio/main.page) LEGO digital design software. Part numbers (3001, 4201, etc.) are as on [BrickLink](https://www.bricklink.com/).
@@ -78,7 +78,9 @@ The digital design file is the <a href="Quantego-Two/Quantego-Two.io" data-umami
 
 
 
-## High-end model of IBM Quantum System Two
+## System Two, 1024 bricks
+
+💡 **Looking for the high-end build?** We recommend the [1080-brick model](#system-two-1080-bricks), Luca's newer version of System Two. The 1024-brick model in this section is its earlier version, and its instructions and files stay available here.
 
 [Luca Crippa](https://www.linkedin.com/in/luca-crippa-a29a98a2/) has designed a sophisticated and beautiful 1024-brick model of IBM Quantum System Two.
 
@@ -112,7 +114,7 @@ This 1024-brick model has been designed by LEGO amateurs (not professionals): du
 
 ## Two more models of IBM Quantum System Two
 
-Luca Crippa has added two more versions of System Two: a large one with 1080 bricks and a Mini with 134 bricks.
+Luca Crippa has added two more versions of System Two: the high-end model with 1080 bricks, which we recommend over the earlier 1024-brick version, and a Mini with 134 bricks.
 
 ### System Two, 1080 bricks
 
